@@ -4,91 +4,104 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f3ec">
     <title>Maple Street Bakery · Reviews</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
+    <main class="reviews-page">
+        <section class="community" aria-labelledby="community-title">
+            <div class="section-heading">
+                <div class="brand-lockup" aria-label="Maple Street Bakery">
+                    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+                        <circle cx="24" cy="24" r="22.5"></circle>
+                        <path d="M24 37V16M24 28c-7 0-10-4-10-9 6 0 10 3 10 9Zm0-6c0-6 3-10 9-11 0 6-3 10-9 11Zm0 12c-5 0-8-3-8-7 5 0 8 2 8 7Zm0-5c0-5 3-8 8-9 0 5-3 8-8 9Z"></path>
+                    </svg>
+                    <span>Maple Street Bakery</span>
+                </div>
+                <p class="eyebrow">A little note from our neighbors</p>
+                <h1 id="community-title">Kind words, <em>from the heart.</em></h1>
+                <p>Thanks for making us part of your day. We’d love to hear about your visit.</p>
+            </div>
 
-    <header class="hero">
-        <p class="kicker">Since 1987</p>
-        <h1>Maple Street Bakery</h1>
-        <p>Fresh bread, warm cookies, and a corner table with your name on it.</p>
-    </header>
+            <div class="layout">
+                <section class="panel reviews-panel" aria-labelledby="reviews-title">
+                    <div class="panel-heading">
+                        <span class="panel-icon" aria-hidden="true">♡</span>
+                        <div>
+                            <p class="eyebrow">Notes from the neighborhood</p>
+                            <h2 id="reviews-title">What folks are saying</h2>
+                        </div>
+                    </div>
+                    <p id="summary" class="summary"></p>
+                    <div id="reviews" class="reviews"></div>
+                </section>
 
-    <main class="layout">
+                <section class="panel review-form-panel" id="leave-review" aria-labelledby="form-title">
+                    <div class="panel-heading">
+                        <span class="panel-icon" aria-hidden="true">✳</span>
+                        <div>
+                            <p class="eyebrow">Your turn</p>
+                            <h2 id="form-title">Leave a review</h2>
+                        </div>
+                    </div>
 
-        <!-- The form: what we SEND with POST -->
-        <section class="panel" aria-labelledby="form-title">
-            <h2 id="form-title">Leave a review</h2>
+                    <form id="review-form" novalidate>
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" maxlength="40" autocomplete="given-name" placeholder="What should we call you?">
 
-            <form id="review-form" novalidate>
-                <label for="name">Your name</label>
-                <input type="text" id="name" maxlength="40" autocomplete="given-name">
+                        <label for="rating">How was your visit?</label>
+                        <select id="rating">
+                            <option value="">Choose a rating…</option>
+                            <option value="5">★★★★★ 5, Loved it</option>
+                            <option value="4">★★★★ 4, Really good</option>
+                            <option value="3">★★★ 3, It was OK</option>
+                            <option value="2">★★ 2, Not great</option>
+                            <option value="1">★ 1, Didn't like it</option>
+                        </select>
 
-             
-<label for="rating">Rating</label>
-<select id="rating">
-    <option value="">Choose…</option>
-    <option value="5">★★★★★ 5, Loved it</option>
-    <option value="4">★★★★ 4, Really good</option>
-    <option value="3">★★★ 3, It was OK</option>
-    <option value="2">★★ 2, Not great</option>
-    <option value="1">★ 1, Didn't like it</option>
-</select>
+                        <label for="order-type">How did you order?</label>
+                        <select id="order-type">
+                            <option value="">Choose one…</option>
+                            <option value="dine">Dine-in</option>
+                            <option value="take">Takeout</option>
+                            <option value="delivery">Delivery</option>
+                        </select>
 
-<label for="order-type">Please Choose your Order Type:</label>
-<select id="order-type">
-    <option value="">Choose…</option>
-    <option value="dine">Dine-in</option>
-    <option value="take">Takeout</option>
-    <option value="delivery">Delivery</option>
-</select>
+                        <label for="recommend">Would you recommend us?</label>
+                        <select id="recommend">
+                            <option value="">Choose one…</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="Maybe">Maybe</option>
+                        </select>
 
-                <label for="recommend">Would you recommend us?</label>
-                <select id="recommend">
-                    <option value="">Choose…</option>
-                    <option value="Yes">Yes</option>
-                    <option value="No">No</option>
-                    <option value="Maybe">Maybe</option>
-                </select>
+                        <label for="wait-time">How long was your wait?</label>
+                        <select id="wait-time">
+                            <option value="">Choose one…</option>
+                            <option value="Under 5 minutes">Under 5 minutes</option>
+                            <option value="5–10 minutes">5–10 minutes</option>
+                            <option value="11–20 minutes">11–20 minutes</option>
+                            <option value="21–30 minutes">21–30 minutes</option>
+                            <option value="Over 30 minutes">Over 30 minutes</option>
+                        </select>
 
-                <label for="wait-time">How long was your wait?</label>
-                <select id="wait-time">
-                    <option value="">Choose…</option>
-                    <option value="Under 5 minutes">Under 5 minutes</option>
-                    <option value="5–10 minutes">5–10 minutes</option>
-                    <option value="11–20 minutes">11–20 minutes</option>
-                    <option value="21–30 minutes">21–30 minutes</option>
-                    <option value="Over 30 minutes">Over 30 minutes</option>
-                </select>
+                        <label for="comment">Your review</label>
+                        <textarea id="comment" rows="4" maxlength="300" placeholder="Tell us what made your day..."></textarea>
 
-                <label for="comment">Your review</label>
-                <textarea id="comment" rows="4" maxlength="300"></textarea>
+                        <button type="submit" id="submit-button">Share your review <span aria-hidden="true">→</span></button>
+                    </form>
 
-                <button type="submit" id="submit-button">Post review</button>
-            </form>
-
-            <p id="message" class="message" role="status"></p>
+                    <p id="message" class="message" role="status"></p>
+                </section>
+            </div>
         </section>
-
-
-        <!-- The list: what we ASK for with GET -->
-        <section class="panel" aria-labelledby="reviews-title">
-            <h2 id="reviews-title">What people are saying</h2>
-            <p id="summary" class="summary"></p>
-            <div id="reviews" class="reviews"></div>
-        </section>
-
     </main>
-
-    <footer>
-        <p>Maple Street Bakery · Web Design 3 · Made by YOUR NAME</p>
-    </footer>
-
 </body>
 
 </html>
